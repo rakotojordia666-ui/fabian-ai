@@ -1,0 +1,289 @@
+
+
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#090914">
+
+<title>FABIAN AI - Video Studio</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#090914;color:white;
+
+ font-family:Arial,sans-serif;padding:22px;
+
+}
+
+header{text-align:center;padding:25px 0}
+
+.logo{font-size:34px;font-weight:900;color:#a78bfa}
+
+.tag{color:#aaa;font-size:13px}
+
+h1{font-size:29px;margin-bottom:8px}
+
+p{color:#aaa;line-height:1.5}
+
+.card{
+
+ background:#171729;border:1px solid #393451;
+
+ border-radius:17px;padding:18px;margin:18px 0;
+
+}
+
+label{display:block;font-weight:bold;margin:14px 0 9px}
+
+textarea,select{
+
+ width:100%;padding:14px;border-radius:10px;
+
+ background:#0d0d1a;color:white;
+
+ border:1px solid #49435e;font-size:15px;
+
+}
+
+textarea{height:115px;resize:vertical}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+button{
+
+ border:0;border-radius:11px;padding:14px;
+
+ font-weight:bold;cursor:pointer;
+
+}
+
+.generate{
+
+ width:100%;margin-top:20px;
+
+ color:white;font-size:17px;
+
+ background:linear-gradient(90deg,#9333ea,#4f46e5);
+
+}
+
+.preview{
+
+ background:#30294a;color:white;
+
+ border:1px solid #65558c;margin-top:10px;
+
+}
+
+.voice{color:#c4b5fd;font-size:13px}
+
+#status{color:#fbbf24;font-size:13px}
+
+footer{text-align:center;color:#777;font-size:12px;margin:30px 0}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">✦ FABIAN AI</div>
+
+ <p class="tag">CREATE YOUR IMAGINATION</p>
+
+ <h1>AI VIDEO STUDIO</h1>
+
+ <p>Transform your ideas into cinematic videos.</p>
+
+</header>
+
+<div class="card">
+
+ <label>🎬 Describe your video</label>
+
+ <textarea id="prompt" placeholder="Describe your dream video..."></textarea>
+
+ <div class="grid">
+
+  <div>
+
+   <label>Duration</label>
+
+   <select id="duration">
+
+    <option value="20">20 seconds</option>
+
+   </select>
+
+  </div>
+
+  <div>
+
+   <label>Resolution</label>
+
+   <select id="quality">
+
+    <option>720p HD</option>
+
+    <option>480p</option>
+
+    <option>1080p</option>
+
+   </select>
+
+  </div>
+
+ </div>
+
+ <label>📐 Video format</label>
+
+ <select id="format">
+
+  <option>9:16 - TikTok / Reels</option>
+
+  <option>16:9 - YouTube</option>
+
+  <option>1:1 - Instagram</option>
+
+ </select>
+
+</div>
+
+<div class="card">
+
+ <h2>🎙️ Voice Studio</h2>
+
+ <p>Choose your favorite AI voice.</p>
+
+ <label>Voice type</label>
+
+ <select id="voice">
+
+  <option value="female">Female voice</option>
+
+  <option value="male">Male voice</option>
+
+ </select>
+
+ <label>Language</label>
+
+ <select id="language">
+
+  <option value="fr-FR">🇫🇷 Français</option>
+
+  <option value="it-IT">🇮🇹 Italiano</option>
+
+  <option value="en-US">🇬🇧 English</option>
+
+  <option value="mg-MG">🇲🇬 Malagasy</option>
+
+ </select>
+
+ <label>Voice narration</label>
+
+ <textarea id="narration" placeholder="Write the text to be spoken..."></textarea>
+
+ <button class="preview" onclick="previewVoice()">▶ Preview voice</button>
+
+ <p class="voice">Voice preview uses voices available on your device.</p>
+
+</div>
+
+<div class="card">
+
+ <h2>✨ Generate your video</h2>
+
+ <p>20 seconds · 720p HD · MP4</p>
+
+ <button class="generate" onclick="generateVideo()">
+
+ ✦ GENERATE VIDEO
+
+ </button>
+
+ <p id="status">AI engine connection pending.</p>
+
+</div>
+
+<footer>
+
+ FABIAN AI © 2026<br>
+
+ Built with ambition 🇲🇬
+
+</footer>
+
+<script>
+
+function previewVoice(){
+
+ const text=document.getElementById("narration").value;
+
+ const lang=document.getElementById("language").value;
+
+ if(!text){
+
+  alert("Please enter your narration first.");
+
+  return;
+
+ }
+
+ if(!window.speechSynthesis){
+
+  alert("Voice preview is not supported by this browser.");
+
+  return;
+
+ }
+
+ speechSynthesis.cancel();
+
+ const speech=new SpeechSynthesisUtterance(text);
+
+ speech.lang=lang;
+
+ speech.rate=1;
+
+ speech.pitch=document.getElementById("voice").value==="female"?1.15:0.85;
+
+ speechSynthesis.speak(speech);
+
+}
+
+function generateVideo(){
+
+ const prompt=document.getElementById("prompt").value;
+
+ if(!prompt){
+
+  alert("Please describe your video first.");
+
+  return;
+
+ }
+
+ document.getElementById("status").innerText=
+
+ "Interface ready! Real AI video engine is not connected yet.";
+
+}
+
+</script>
+
+</body>
+
+</html>

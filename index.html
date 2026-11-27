@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>FABIAN AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:22px;background:#090914;
+color:white;font-family:Arial,sans-serif
+}
+header{text-align:center;padding:25px 0}
+.logo{font-size:34px;font-weight:900;color:#a78bfa}
+p{color:#aaa;line-height:1.5}
+.card{
+background:#171729;border:1px solid #393451;
+border-radius:17px;padding:18px;margin:18px 0
+}
+label{display:block;margin:15px 0 8px;font-weight:bold}
+textarea,select{
+width:100%;padding:14px;border-radius:10px;
+background:#0d0d1a;color:white;
+border:1px solid #49435e;font-size:15px
+}
+textarea{height:110px}
+button{
+padding:14px;border:0;border-radius:11px;
+font-weight:bold;cursor:pointer
+}
+.generate{
+width:100%;margin-top:20px;color:white;
+font-size:17px;background:linear-gradient(90deg,#9333ea,#4f46e5)
+}
+.preview{background:#30294a;color:white}
+footer{text-align:center;color:#777;margin:30px 0}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ FABIAN AI</div>
+<p>CREATE YOUR IMAGINATION</p>
+<h1>AI VIDEO STUDIO</h1>
+<p>Create cinematic videos with artificial intelligence.</p>
+</header>
+
+<div class="card">
+<h2>🎬 Video Generator</h2>
+
+<label>Describe your video</label>
+<textarea id="prompt" placeholder="Describe your dream video..."></textarea>
+
+<label>Duration</label>
+<select id="duration">
+<option>20 seconds</option>
+</select>
+
+<label>Resolution</label>
+<select id="quality">
+<option>720p HD</option>
+<option>480p</option>
+</select>
+
+<label>Video format</label>
+<select id="format">
+<option>9:16 TikTok / Reels</option>
+<option>16:9 YouTube</option>
+<option>1:1 Instagram</option>
+</select>
+
+<button class="generate" onclick="generateVideo()">
+✦ GENERATE VIDEO
+</button>
+<p id="status">Ready to create your video.</p>
+</div>
+
+<div class="card">
+<h2>🎙️ VOICE STUDIO</h2>
+
+<label>Voice type</label>
+<select id="voice">
+<option value="female">Female voice</option>
+<option value="male">Male voice</option>
+</select>
+
+<label>Language</label>
+<select id="language">
+<option value="fr-FR">🇫🇷 Français</option>
+<option value="it-IT">🇮🇹 Italiano</option>
+<option value="en-US">🇬🇧 English</option>
+<option value="mg-MG">🇲🇬 Malagasy</option>
+</select>
+
+<label>Voice narration</label>
+<textarea id="narration" placeholder="Write your narration..."></textarea>
+
+<button class="preview" onclick="previewVoice()">
+▶ Preview voice
+</button>
+</div>
+
+<footer>
+FABIAN AI © 2026<br>
+Built with ambition 🇲🇬
+</footer>
+
+<script>
+function generateVideo(){
+const prompt=document.getElementById("prompt").value;
+if(!prompt){
+alert("Please describe your video first.");
+return;
+}
+document.getElementById("status").innerText=
+"Video engine not connected yet. Coming soon!";
+}
+
+function previewVoice(){
+const text=document.getElementById("narration").value;
+if(!text){
+alert("Write your narration first.");
+return;
+}
+if(!window.speechSynthesis){
+alert("Voice preview unavailable.");
+return;
+}
+speechSynthesis.cancel();
+const v=new SpeechSynthesisUtterance(text);
+v.lang=document.getElementById("language").value;
+v.pitch=document.getElementById("voice").value==="female"?1.15:0.85;
+speechSynthesis.speak(v);
+}
+</script>
+
+</body>
+</html>
